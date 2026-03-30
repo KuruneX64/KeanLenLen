@@ -1,0 +1,447 @@
+<!doctype html>
+<html lang="th" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Auan Café</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.263.0/dist/umd/lucide.min.js"></script>
+  <script src="/_sdk/element_sdk.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@300;400;500;600;700&amp;family=Playfair+Display:ital,wght@0,400;0,700;1,400&amp;display=swap" rel="stylesheet">
+  <style>
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Noto Sans Thai', sans-serif; }
+    .font-display { font-family: 'Playfair Display', serif; }
+    
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes scaleIn {
+      from { opacity: 0; transform: scale(0.9); }
+      to { opacity: 1; transform: scale(1); }
+    }
+    .anim-fade { animation: fadeUp 0.8s ease both; }
+    .anim-fade-d1 { animation: fadeUp 0.8s 0.1s ease both; }
+    .anim-fade-d2 { animation: fadeUp 0.8s 0.2s ease both; }
+    .anim-fade-d3 { animation: fadeUp 0.8s 0.3s ease both; }
+    .anim-fade-d4 { animation: fadeUp 0.8s 0.4s ease both; }
+    .anim-scale { animation: scaleIn 0.6s ease both; }
+
+    .menu-card:hover .menu-img {
+      transform: scale(1.08);
+    }
+    .menu-card .menu-img {
+      transition: transform 0.5s ease;
+    }
+
+    .nav-link {
+      position: relative;
+    }
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: -2px;
+      left: 50%;
+      width: 0;
+      height: 2px;
+      transition: all 0.3s ease;
+      transform: translateX(-50%);
+    }
+    .nav-link:hover::after, .nav-link.active::after {
+      width: 100%;
+    }
+
+    .blob {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(80px);
+      opacity: 0.15;
+      pointer-events: none;
+    }
+
+    .section-reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: all 0.7s ease;
+    }
+    .section-reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .blog-card {
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .blog-card:hover {
+      transform: translateY(-6px);
+    }
+  </style>
+  <style>body { box-sizing: border-box; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+ </head>
+ <body class="h-full">
+  <div id="app-root" class="w-full h-full overflow-auto" style="background-color: #FAF7F2; color: #2D2016;"><!-- Navbar -->
+   <nav id="navbar" class="fixed top-0 left-0 w-full z-50 transition-all duration-500" style="background: transparent;">
+    <div class="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between"><a href="#home" id="nav-brand" class="font-display text-2xl font-bold tracking-wide" style="color: #2D2016;"> Auan Café </a>
+     <div class="hidden md:flex items-center gap-8"><a href="#home" class="nav-link text-sm font-medium tracking-wide active" style="color: #2D2016;">หน้าแรก</a> <a href="#about" class="nav-link text-sm font-medium tracking-wide" style="color: #2D2016;">เกี่ยวกับเรา</a> <a href="#menu" class="nav-link text-sm font-medium tracking-wide" style="color: #2D2016;">เมนู</a> <a href="#blog" class="nav-link text-sm font-medium tracking-wide" style="color: #2D2016;">บล็อก</a> <a href="#contact" class="nav-link text-sm font-medium tracking-wide" style="color: #2D2016;">ติดต่อเรา</a>
+     </div><button id="mobile-toggle" class="md:hidden p-2"> <i data-lucide="menu" style="width:24px;height:24px;color:#2D2016;"></i> </button>
+    </div><!-- Mobile menu -->
+    <div id="mobile-menu" class="hidden md:hidden px-6 pb-4">
+     <div class="flex flex-col gap-3 rounded-xl p-4" style="background: #FAF7F2;"><a href="#home" class="text-sm font-medium py-2" onclick="closeMobile()">หน้าแรก</a> <a href="#about" class="text-sm font-medium py-2" onclick="closeMobile()">เกี่ยวกับเรา</a> <a href="#menu" class="text-sm font-medium py-2" onclick="closeMobile()">เมนู</a> <a href="#blog" class="text-sm font-medium py-2" onclick="closeMobile()">บล็อก</a> <a href="#contact" class="text-sm font-medium py-2" onclick="closeMobile()">ติดต่อเรา</a>
+     </div>
+    </div>
+   </nav><!-- HERO -->
+   <section id="home" class="relative w-full overflow-hidden" style="min-height: 90%;">
+    <div class="blob" style="width:400px;height:400px;top:10%;left:-5%;background:#C8956C;"></div>
+    <div class="blob" style="width:300px;height:300px;bottom:10%;right:-3%;background:#7B8C5E;"></div>
+    <div class="max-w-6xl mx-auto px-6 flex flex-col items-center justify-center text-center" style="min-height:90%;padding-top:15%;padding-bottom:10%;">
+     <p class="anim-fade text-sm font-medium tracking-[0.3em] uppercase mb-4" style="color: #C8956C;">Welcome to</p>
+     <h1 id="hero-title" class="anim-fade-d1 font-display text-5xl md:text-7xl lg:text-8xl font-bold leading-tight mb-6" style="color: #2D2016;">Auan Café</h1>
+     <p id="hero-tagline" class="anim-fade-d2 text-lg md:text-xl max-w-xl mb-10" style="color: #6B5B4E;">กาแฟคั่วมือ บรรยากาศอบอุ่น ใจกลางเมือง</p>
+     <div class="anim-fade-d3 flex flex-wrap gap-4 justify-center"><a href="#menu" class="inline-flex items-center gap-2 px-8 py-3.5 rounded-full text-sm font-semibold tracking-wide transition-all duration-300 hover:scale-105 hover:shadow-lg" style="background: #C8956C; color: #FAF7F2;"> <i data-lucide="coffee" style="width:18px;height:18px;"></i> ดูเมนู </a> <a href="#contact" class="inline-flex items-center gap-2 px-8 py-3.5 rounded-full text-sm font-semibold tracking-wide border-2 transition-all duration-300 hover:scale-105" style="border-color: #2D2016; color: #2D2016;"> <i data-lucide="map-pin" style="width:18px;height:18px;"></i> มาหาเรา </a>
+     </div><!-- Decorative icons -->
+     <div class="anim-fade-d4 flex gap-12 mt-16 opacity-30"><i data-lucide="cup-soda" style="width:28px;height:28px;"></i> <i data-lucide="croissant" style="width:28px;height:28px;"></i> <i data-lucide="leaf" style="width:28px;height:28px;"></i>
+     </div>
+    </div>
+   </section><!-- ABOUT -->
+   <section id="about" class="section-reveal w-full py-24 relative">
+    <div class="max-w-6xl mx-auto px-6">
+     <div class="grid md:grid-cols-2 gap-16 items-center">
+      <div>
+       <p class="text-sm font-medium tracking-[0.2em] uppercase mb-3" style="color: #C8956C;">เกี่ยวกับเรา</p>
+       <h2 class="font-display text-4xl md:text-5xl font-bold mb-6" style="color: #2D2016;">เรื่องราว<br>
+        ของเรา</h2>
+       <p id="about-body" class="text-base leading-relaxed mb-6" style="color: #6B5B4E;">Auan Café เริ่มต้นจากความรักในกาแฟและความตั้งใจที่จะสร้างพื้นที่ให้ทุกคนได้มานั่งพักผ่อน ดื่มกาแฟดีๆ ในบรรยากาศเหมือนบ้าน เราคัดสรรเมล็ดกาแฟจากไร่ชาวเขาภาคเหนือ คั่วสดใหม่ทุกสัปดาห์</p>
+       <div class="flex gap-8">
+        <div class="text-center">
+         <p class="font-display text-3xl font-bold" style="color: #C8956C;">5+</p>
+         <p class="text-xs mt-1" style="color:#6B5B4E;">ปีประสบการณ์</p>
+        </div>
+        <div class="text-center">
+         <p class="font-display text-3xl font-bold" style="color: #C8956C;">20+</p>
+         <p class="text-xs mt-1" style="color:#6B5B4E;">เมนูซิกเนเจอร์</p>
+        </div>
+        <div class="text-center">
+         <p class="font-display text-3xl font-bold" style="color: #C8956C;">♥</p>
+         <p class="text-xs mt-1" style="color:#6B5B4E;">ทำด้วยใจ</p>
+        </div>
+       </div>
+      </div>
+      <div class="relative">
+       <div class="rounded-3xl overflow-hidden aspect-[4/5] flex items-center justify-center" style="background: linear-gradient(135deg, #D4A574 0%, #8B6F47 50%, #5C4A2F 100%);">
+        <div class="text-center p-8">
+         <div class="text-8xl mb-4">
+          ☕
+         </div>
+         <p class="font-display text-xl italic" style="color:#FAF7F2;">Crafted with love</p>
+        </div>
+       </div>
+       <div class="absolute -bottom-4 -left-4 w-24 h-24 rounded-2xl flex items-center justify-center shadow-xl" style="background: #7B8C5E;"><i data-lucide="leaf" style="width:36px;height:36px;color:#FAF7F2;"></i>
+       </div>
+      </div>
+     </div>
+    </div>
+   </section><!-- MENU / SERVICES -->
+   <section id="menu" class="section-reveal w-full py-24" style="background: #F0E8DC;">
+    <div class="max-w-6xl mx-auto px-6">
+     <div class="text-center mb-16">
+      <p class="text-sm font-medium tracking-[0.2em] uppercase mb-3" style="color: #C8956C;">เมนูของเรา</p>
+      <h2 class="font-display text-4xl md:text-5xl font-bold" style="color: #2D2016;">สิ่งที่เราเสิร์ฟ</h2>
+     </div><!-- Category Tabs -->
+     <div class="flex flex-wrap justify-center gap-3 mb-12" id="menu-tabs"><button onclick="filterMenu('all')" class="menu-tab active px-6 py-2.5 rounded-full text-sm font-medium transition-all duration-300" style="background:#C8956C;color:#FAF7F2;">ทั้งหมด</button> <button onclick="filterMenu('coffee')" class="menu-tab px-6 py-2.5 rounded-full text-sm font-medium transition-all duration-300" style="background:#FAF7F2;color:#2D2016;">กาแฟ</button> <button onclick="filterMenu('drink')" class="menu-tab px-6 py-2.5 rounded-full text-sm font-medium transition-all duration-300" style="background:#FAF7F2;color:#2D2016;">เครื่องดื่ม</button> <button onclick="filterMenu('bakery')" class="menu-tab px-6 py-2.5 rounded-full text-sm font-medium transition-all duration-300" style="background:#FAF7F2;color:#2D2016;">เบเกอรี่</button>
+     </div><!-- Menu Grid -->
+     <div id="menu-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+     </div>
+    </div>
+   </section><!-- BLOG -->
+   <section id="blog" class="section-reveal w-full py-24">
+    <div class="max-w-6xl mx-auto px-6">
+     <div class="text-center mb-16">
+      <p class="text-sm font-medium tracking-[0.2em] uppercase mb-3" style="color: #C8956C;">บล็อก</p>
+      <h2 class="font-display text-4xl md:text-5xl font-bold" style="color: #2D2016;">เรื่องเล่าจากร้าน</h2>
+     </div>
+     <div class="grid md:grid-cols-3 gap-8" id="blog-grid">
+     </div>
+    </div>
+   </section><!-- CONTACT -->
+   <section id="contact" class="section-reveal w-full py-24 relative" style="background: #2D2016;">
+    <div class="blob" style="width:300px;height:300px;top:5%;right:10%;background:#C8956C;opacity:0.1;"></div>
+    <div class="max-w-6xl mx-auto px-6">
+     <div class="text-center mb-16">
+      <p class="text-sm font-medium tracking-[0.2em] uppercase mb-3" style="color: #C8956C;">ติดต่อเรา</p>
+      <h2 class="font-display text-4xl md:text-5xl font-bold" style="color: #FAF7F2;">มาพบกัน</h2>
+     </div>
+     <div class="grid md:grid-cols-2 gap-12"><!-- Info -->
+      <div class="space-y-8">
+       <div class="flex items-start gap-4">
+        <div class="w-12 h-12 rounded-xl flex items-center justify-center flex-shrink-0" style="background:rgba(200,149,108,0.2);"><i data-lucide="map-pin" style="width:22px;height:22px;color:#C8956C;"></i>
+        </div>
+        <div>
+         <h4 class="font-semibold mb-1" style="color:#FAF7F2;">ที่อยู่</h4>
+         <p id="info-address" class="text-sm" style="color:#A89882;">เลขที่ 6/7 ต.ลานบ่า อ.หล่มสัก จ.เพชรบูรณ์</p>
+        </div>
+       </div>
+       <div class="flex items-start gap-4">
+        <div class="w-12 h-12 rounded-xl flex items-center justify-center flex-shrink-0" style="background:rgba(200,149,108,0.2);"><i data-lucide="phone" style="width:22px;height:22px;color:#C8956C;"></i>
+        </div>
+        <div>
+         <h4 class="font-semibold mb-1" style="color:#FAF7F2;">โทรศัพท์</h4>
+         <p id="info-phone" class="text-sm" style="color:#A89882;">090-267-3725</p>
+        </div>
+       </div>
+       <div class="flex items-start gap-4">
+        <div class="w-12 h-12 rounded-xl flex items-center justify-center flex-shrink-0" style="background:rgba(200,149,108,0.2);"><i data-lucide="clock" style="width:22px;height:22px;color:#C8956C;"></i>
+        </div>
+        <div>
+         <h4 class="font-semibold mb-1" style="color:#FAF7F2;">เวลาเปิด</h4>
+         <p class="text-sm" style="color:#A89882;">จันทร์ - ศุกร์: 07:00 - 20:00</p>
+         <p class="text-sm" style="color:#A89882;">เสาร์ - อาทิตย์: 08:00 - 21:00</p>
+        </div>
+       </div><!-- Social -->
+       <div class="flex gap-4 pt-4">
+        <div class="w-10 h-10 rounded-full flex items-center justify-center cursor-pointer transition-transform hover:scale-110" style="background:rgba(200,149,108,0.2);"><i data-lucide="instagram" style="width:18px;height:18px;color:#C8956C;"></i>
+        </div>
+        <div class="w-10 h-10 rounded-full flex items-center justify-center cursor-pointer transition-transform hover:scale-110" style="background:rgba(200,149,108,0.2);"><i data-lucide="facebook" style="width:18px;height:18px;color:#C8956C;"></i>
+        </div>
+        <div class="w-10 h-10 rounded-full flex items-center justify-center cursor-pointer transition-transform hover:scale-110" style="background:rgba(200,149,108,0.2);"><i data-lucide="twitter" style="width:18px;height:18px;color:#C8956C;"></i>
+        </div>
+       </div>
+      </div><!-- Contact Form -->
+      <form id="contact-form" class="space-y-5">
+       <div><label for="c-name" class="block text-sm mb-2 font-medium" style="color:#A89882;">ชื่อ</label> <input id="c-name" type="text" placeholder="ชื่อของคุณ" class="w-full px-4 py-3 rounded-xl text-sm outline-none focus:ring-2 transition" style="background:rgba(250,247,242,0.08);border:1px solid rgba(200,149,108,0.3);color:#FAF7F2;--tw-ring-color:#C8956C;">
+       </div>
+       <div><label for="c-email" class="block text-sm mb-2 font-medium" style="color:#A89882;">อีเมล</label> <input id="c-email" type="email" placeholder="email@example.com" class="w-full px-4 py-3 rounded-xl text-sm outline-none focus:ring-2 transition" style="background:rgba(250,247,242,0.08);border:1px solid rgba(200,149,108,0.3);color:#FAF7F2;--tw-ring-color:#C8956C;">
+       </div>
+       <div><label for="c-msg" class="block text-sm mb-2 font-medium" style="color:#A89882;">ข้อความ</label> <textarea id="c-msg" rows="4" placeholder="ข้อความของคุณ..." class="w-full px-4 py-3 rounded-xl text-sm outline-none focus:ring-2 transition resize-none" style="background:rgba(250,247,242,0.08);border:1px solid rgba(200,149,108,0.3);color:#FAF7F2;--tw-ring-color:#C8956C;"></textarea>
+       </div><button type="submit" class="w-full py-3.5 rounded-xl text-sm font-semibold tracking-wide transition-all duration-300 hover:scale-[1.02] hover:shadow-lg flex items-center justify-center gap-2" style="background:#C8956C;color:#FAF7F2;"> <i data-lucide="send" style="width:16px;height:16px;"></i> ส่งข้อความ </button>
+       <div id="form-success" class="hidden text-center py-3 rounded-xl text-sm font-medium" style="background:rgba(123,140,94,0.2);color:#7B8C5E;">
+        ✓ ส่งข้อความเรียบร้อยแล้ว ขอบคุณค่ะ!
+       </div>
+      </form>
+     </div>
+    </div>
+   </section><!-- FOOTER -->
+   <footer class="w-full py-8 text-center" style="background:#241A0E;">
+    <p id="footer-brand" class="font-display text-lg mb-2" style="color:#C8956C;">Auan Café</p>
+    <p class="text-xs" style="color:#6B5B4E;">© 2024 สงวนลิขสิทธิ์ทุกประการ</p>
+   </footer>
+  </div>
+  <script>
+  // Menu data
+  const menuItems = [
+    { name: 'Espresso', desc: 'เอสเพรสโซ่เข้มข้น คั่วกลาง', price: 65, cat: 'coffee', emoji: '☕' },
+    { name: 'Café Latte', desc: 'ลาเต้นุ่มละมุน นมสด', price: 85, cat: 'coffee', emoji: '🥛' },
+    { name: 'Dirty Coffee', desc: 'เอสเพรสโซ่ราดนมสด', price: 90, cat: 'coffee', emoji: '🍶' },
+    { name: 'Matcha Latte', desc: 'มัทฉะเกรดพรีเมียม', price: 95, cat: 'drink', emoji: '🍵' },
+    { name: 'Yuzu Soda', desc: 'ส้มยูซุซ่าสดชื่น', price: 80, cat: 'drink', emoji: '🍊' },
+    { name: 'Croissant', desc: 'ครัวซองต์เนยสดอบกรอบ', price: 75, cat: 'bakery', emoji: '🥐' },
+    { name: 'Banana Cake', desc: 'เค้กกล้วยหอมโฮมเมด', price: 85, cat: 'bakery', emoji: '🍰' },
+    { name: 'Cold Brew', desc: 'สกัดเย็น 18 ชั่วโมง', price: 95, cat: 'coffee', emoji: '🧊' },
+    { name: 'Berry Smoothie', desc: 'สมูทตี้เบอร์รี่รวม', price: 110, cat: 'drink', emoji: '🫐' },
+  ];
+
+  // Blog data
+  const blogPosts = [
+    { title: 'เมล็ดกาแฟจากดอยช้าง', excerpt: 'เรื่องราวของเมล็ดกาแฟออร์แกนิคจากไร่บนดอยสูง ที่เราคัดสรรมาเพื่อคุณ', date: '15 ธ.ค. 2024', emoji: '🌿' },
+    { title: 'วิธีชง Pour Over', excerpt: 'เคล็ดลับการชงกาแฟแบบ Pour Over ให้ได้รสชาติที่ดีที่สุดจากบาริสต้าของเรา', date: '10 ธ.ค. 2024', emoji: '💧' },
+    { title: 'เมนูใหม่ประจำเดือน', excerpt: 'พบกับ Yuzu Espresso Tonic เครื่องดื่มซิกเนเจอร์ใหม่ล่าสุดของเรา', date: '5 ธ.ค. 2024', emoji: '✨' },
+  ];
+
+  let currentFilter = 'all';
+
+  function renderMenu(filter) {
+    currentFilter = filter;
+    const grid = document.getElementById('menu-grid');
+    const filtered = filter === 'all' ? menuItems : menuItems.filter(i => i.cat === filter);
+    grid.innerHTML = filtered.map((item, i) => `
+      <div class="menu-card rounded-2xl overflow-hidden cursor-pointer" style="background:#FAF7F2;animation:scaleIn 0.4s ${i * 0.05}s ease both;">
+        <div class="menu-img aspect-[4/3] flex items-center justify-center" style="background: linear-gradient(135deg, #E8D5C0 0%, #D4B896 100%);">
+          <span class="text-6xl">${item.emoji}</span>
+        </div>
+        <div class="p-5">
+          <div class="flex items-center justify-between mb-2">
+            <h3 class="font-display text-lg font-bold" style="color:#2D2016;">${item.name}</h3>
+            <span class="font-semibold" style="color:#C8956C;">฿${item.price}</span>
+          </div>
+          <p class="text-sm" style="color:#6B5B4E;">${item.desc}</p>
+        </div>
+      </div>
+    `).join('');
+  }
+
+  function filterMenu(cat) {
+    document.querySelectorAll('.menu-tab').forEach(t => {
+      t.style.background = '#FAF7F2';
+      t.style.color = '#2D2016';
+      t.classList.remove('active');
+    });
+    event.target.style.background = '#C8956C';
+    event.target.style.color = '#FAF7F2';
+    event.target.classList.add('active');
+    renderMenu(cat);
+  }
+
+  function renderBlog() {
+    const grid = document.getElementById('blog-grid');
+    grid.innerHTML = blogPosts.map(p => `
+      <article class="blog-card rounded-2xl overflow-hidden shadow-sm" style="background:#FAF7F2;">
+        <div class="aspect-[16/10] flex items-center justify-center" style="background:linear-gradient(135deg,#F0E8DC,#D4B896);">
+          <span class="text-5xl">${p.emoji}</span>
+        </div>
+        <div class="p-6">
+          <p class="text-xs font-medium mb-2" style="color:#C8956C;">${p.date}</p>
+          <h3 class="font-display text-lg font-bold mb-2" style="color:#2D2016;">${p.title}</h3>
+          <p class="text-sm leading-relaxed" style="color:#6B5B4E;">${p.excerpt}</p>
+        </div>
+      </article>
+    `).join('');
+  }
+
+  // Navbar scroll effect
+  const appRoot = document.getElementById('app-root');
+  appRoot.addEventListener('scroll', () => {
+    const nav = document.getElementById('navbar');
+    if (appRoot.scrollTop > 60) {
+      nav.style.background = 'rgba(250,247,242,0.95)';
+      nav.style.backdropFilter = 'blur(12px)';
+      nav.style.boxShadow = '0 2px 20px rgba(0,0,0,0.06)';
+    } else {
+      nav.style.background = 'transparent';
+      nav.style.backdropFilter = 'none';
+      nav.style.boxShadow = 'none';
+    }
+
+    // Active nav link
+    const sections = ['home','about','menu','blog','contact'];
+    const scrollPos = appRoot.scrollTop + 120;
+    sections.forEach(id => {
+      const el = document.getElementById(id);
+      if (el && el.offsetTop <= scrollPos && el.offsetTop + el.offsetHeight > scrollPos) {
+        document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
+        document.querySelector(`.nav-link[href="#${id}"]`)?.classList.add('active');
+      }
+    });
+  });
+
+  // Section reveal on scroll
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.15 });
+  document.querySelectorAll('.section-reveal').forEach(el => observer.observe(el));
+
+  // Mobile menu
+  document.getElementById('mobile-toggle').addEventListener('click', () => {
+    document.getElementById('mobile-menu').classList.toggle('hidden');
+  });
+  function closeMobile() {
+    document.getElementById('mobile-menu').classList.add('hidden');
+  }
+
+  // Contact form
+  document.getElementById('contact-form').addEventListener('submit', (e) => {
+    e.preventDefault();
+    document.getElementById('form-success').classList.remove('hidden');
+    e.target.reset();
+    setTimeout(() => document.getElementById('form-success').classList.add('hidden'), 3000);
+  });
+
+  // Nav link style
+  document.querySelectorAll('.nav-link').forEach(l => {
+    l.style.setProperty('--after-bg', '#C8956C');
+  });
+  const styleTag = document.createElement('style');
+  styleTag.textContent = '.nav-link::after { background: #C8956C; }';
+  document.head.appendChild(styleTag);
+
+  // Init
+  renderMenu('all');
+  renderBlog();
+  lucide.createIcons();
+
+  // Element SDK
+  const defaultConfig = {
+    brand_name: 'Auan Café',
+    hero_tagline: 'กาแฟคั่วมือ บรรยากาศอบอุ่น ใจกลางเมือง',
+    about_text: 'Auan Café เริ่มต้นจากความรักในกาแฟและความตั้งใจที่จะสร้างพื้นที่ให้ทุกคนได้มานั่งพักผ่อน ดื่มกาแฟดีๆ ในบรรยากาศเหมือนบ้าน เราคัดสรรเมล็ดกาแฟจากไร่ชาวเขาภาคเหนือ คั่วสดใหม่ทุกสัปดาห์',
+    contact_address: '123 ถ.สุขุมวิท ซอย 49 กรุงเทพฯ 10110',
+    contact_phone: '098-765-4321',
+    background_color: '#FAF7F2',
+    surface_color: '#F0E8DC',
+    text_color: '#2D2016',
+    primary_action_color: '#C8956C',
+    secondary_action_color: '#7B8C5E',
+    font_family: 'Playfair Display',
+    font_size: 16
+  };
+
+  function applyConfig(config) {
+    const c = { ...defaultConfig, ...config };
+    const font = c.font_family || defaultConfig.font_family;
+    const baseFontStack = `'Noto Sans Thai', sans-serif`;
+    const displayStack = `'${font}', serif`;
+
+    // Text content
+    document.getElementById('nav-brand').textContent = c.brand_name;
+    document.getElementById('hero-title').textContent = c.brand_name;
+    document.getElementById('hero-tagline').textContent = c.hero_tagline;
+    document.getElementById('about-body').textContent = c.about_text;
+    document.getElementById('info-address').textContent = c.contact_address;
+    document.getElementById('info-phone').textContent = c.contact_phone;
+    document.getElementById('footer-brand').textContent = c.brand_name;
+
+    // Colors
+    const root = document.getElementById('app-root');
+    root.style.backgroundColor = c.background_color;
+    root.style.color = c.text_color;
+
+    // Apply primary action color to buttons and accents
+    document.querySelectorAll('[style*="background: #C8956C"], [style*="background:#C8956C"]').forEach(el => {
+      if (el.classList.contains('menu-tab') && !el.classList.contains('active')) return;
+      el.style.background = c.primary_action_color;
+    });
+
+    // Font display
+    document.querySelectorAll('.font-display').forEach(el => {
+      el.style.fontFamily = displayStack;
+    });
+
+    // Font size scaling
+    const base = c.font_size || defaultConfig.font_size;
+    document.querySelectorAll('#hero-tagline, #about-body, .text-base').forEach(el => {
+      el.style.fontSize = `${base}px`;
+    });
+  }
+
+  window.elementSdk.init({
+    defaultConfig,
+    onConfigChange: async (config) => { applyConfig(config); },
+    mapToCapabilities: (config) => ({
+      recolorables: [
+        { get: () => config.background_color || defaultConfig.background_color, set: (v) => { config.background_color = v; window.elementSdk.setConfig({ background_color: v }); } },
+        { get: () => config.surface_color || defaultConfig.surface_color, set: (v) => { config.surface_color = v; window.elementSdk.setConfig({ surface_color: v }); } },
+        { get: () => config.text_color || defaultConfig.text_color, set: (v) => { config.text_color = v; window.elementSdk.setConfig({ text_color: v }); } },
+        { get: () => config.primary_action_color || defaultConfig.primary_action_color, set: (v) => { config.primary_action_color = v; window.elementSdk.setConfig({ primary_action_color: v }); } },
+        { get: () => config.secondary_action_color || defaultConfig.secondary_action_color, set: (v) => { config.secondary_action_color = v; window.elementSdk.setConfig({ secondary_action_color: v }); } },
+      ],
+      borderables: [],
+      fontEditable: {
+        get: () => config.font_family || defaultConfig.font_family,
+        set: (v) => { config.font_family = v; window.elementSdk.setConfig({ font_family: v }); }
+      },
+      fontSizeable: {
+        get: () => config.font_size || defaultConfig.font_size,
+        set: (v) => { config.font_size = v; window.elementSdk.setConfig({ font_size: v }); }
+      }
+    }),
+    mapToEditPanelValues: (config) => new Map([
+      ['brand_name', config.brand_name || defaultConfig.brand_name],
+      ['hero_tagline', config.hero_tagline || defaultConfig.hero_tagline],
+      ['about_text', config.about_text || defaultConfig.about_text],
+      ['contact_address', config.contact_address || defaultConfig.contact_address],
+      ['contact_phone', config.contact_phone || defaultConfig.contact_phone],
+    ])
+  });
+</script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9e470ce7911c4b70',t:'MTc3NDg3MzAzOC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
